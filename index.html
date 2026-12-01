@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,111 +9,123 @@
 
     <link rel="icon" type="image/png" sizes="512x512" href="./img/favicon-512x512.png?v=13">
     <link rel="apple-touch-icon" href="./img/favicon-512x512.png?v=13">
-    
+
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
-    body { font-family: 'Inter', sans-serif; background-color: #ffffff; }
-    .card { background: white; border-radius: 1rem; box-shadow: 0 10px 25px -5px rgba(255, 255, 255, 0.1); }
-    
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(255, 255, 255, 0.1);
+        }
 
 
-    @media print {
 
-    /* 🔥 ACTIVAR COLORES EN TODA LA PÁGINA */
-    * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-    }
+        @media print {
 
-    /* ❌ Ocultar lo innecesario */
-    .no-print, 
-    #btn-volver, 
-    #btn-crear, 
-    #form-parametros, 
-    header p, 
-    .bi {
-        display: none !important;
-    }
+            /* 🔥 ACTIVAR COLORES EN TODA LA PÁGINA */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
 
-    @page {
-        margin: 0.8cm;
-    }
+            /* ❌ Ocultar lo innecesario */
+            .no-print,
+            #btn-volver,
+            #btn-crear,
+            #form-parametros,
+            header p,
+            .bi {
+                display: none !important;
+            }
 
-    body { 
-        margin: 0 !important;
-        padding: 0 !important;
-        font-size: 10pt;
-        /* ❌ NO fuerces background ni color */
-    }
+            @page {
+                margin: 0.8cm;
+            }
 
-    /* 🔥 CONTENEDOR */
-    .max-w-6xl { 
-        max-width: 100% !important; 
-        margin: 0 !important; 
-    }
+            body {
+                margin: 0 !important;
+                padding: 0 !important;
+                font-size: 10pt;
+                /* ❌ NO fuerces background ni color */
+            }
 
-    /* 🔥 HEADER */
-    header { 
-        margin-bottom: 8px !important; 
-        text-align: center;
-        border-bottom: 1px solid #ccc;
-        padding-bottom: 5px;
-    }
+            /* 🔥 CONTENEDOR */
+            .max-w-6xl {
+                max-width: 100% !important;
+                margin: 0 !important;
+            }
 
-    h1 { 
-        font-size: 13pt !important; 
-        margin: 0 !important; 
-        text-transform: uppercase;
-    }
+            /* 🔥 HEADER */
+            header {
+                margin-bottom: 8px !important;
+                text-align: center;
+                border-bottom: 1px solid #ccc;
+                padding-bottom: 5px;
+            }
 
-    /* 🔥 DASHBOARD (NO TOCAR COLORES) */
-    .grid-cols-2.md\:grid-cols-4,
-    .grid-cols-1.md\:grid-cols-4 {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 6px !important;
-        margin-bottom: 10px !important;
-    }
+            h1 {
+                font-size: 13pt !important;
+                margin: 0 !important;
+                text-transform: uppercase;
+            }
 
-    .grid-cols-2.md\:grid-cols-4 > div,
-    .grid-cols-1.md\:grid-cols-4 > div {
-        width: 24% !important;
-        padding: 6px !important;
-        border-radius: 4px !important;
-        text-align: center;
+            /* 🔥 DASHBOARD (NO TOCAR COLORES) */
+            .grid-cols-2.md\:grid-cols-4,
+            .grid-cols-1.md\:grid-cols-4 {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                gap: 6px !important;
+                margin-bottom: 10px !important;
+            }
 
-        /* 🔥 CLAVE: mantener colores originales */
-        background: inherit !important;
-        color: inherit !important;
-        border: 1px solid #0f38bd !important;
-    }
+            .grid-cols-2.md\:grid-cols-4>div,
+            .grid-cols-1.md\:grid-cols-4>div {
+                width: 24% !important;
+                padding: 6px !important;
+                border-radius: 4px !important;
+                text-align: center;
 
-    /* 📊 TABLA */
-    table { 
-        width: 100% !important; 
-        border-collapse: collapse !important;
-        font-size: 8pt !important; 
-    }
+                /* 🔥 CLAVE: mantener colores originales */
+                background: inherit !important;
+                color: inherit !important;
+                border: 1px solid #0f38bd !important;
+            }
 
-    th { 
-        background: #e8eaec !important; 
-        border: 1px solid #ccc !important;
-        padding: 4px !important;
-    }
+            /* 📊 TABLA */
+            table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+                font-size: 8pt !important;
+            }
 
-    td { 
-        border: 1px solid #c0bcbc !important; 
-        padding: 4px !important;
-    }
+            th {
+                background: #e8eaec !important;
+                border: 1px solid #ccc !important;
+                padding: 4px !important;
+            }
 
-    tr { page-break-inside: avoid; }
-}
-</style>
+            td {
+                border: 1px solid #c0bcbc !important;
+                padding: 4px !important;
+            }
+
+            tr {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
 
 </head>
+
 <body class="p-4 md:p-8">
 
-<!-- 🖼️ CONTENEDOR DEL LOGO -->
+    <!-- 🖼️ CONTENEDOR DEL LOGO -->
     <div class="flex justify-center mb-6">
         <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
             <!-- Reemplaza src con la ruta de tu logo -->
@@ -121,8 +134,8 @@
     </div>
 
     <!-- BOTONES DE NAVEGACIÓN -->
-    
-<!--    <div class="max-w-6xl mx-auto flex justify-end gap-3 mb-6 no-print">
+
+    <!--    <div class="max-w-6xl mx-auto flex justify-end gap-3 mb-6 no-print">
         <a href="{{ route('admin.prestamos.create') }}" id="btn-crear"
         class="inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg shadow-md transition-all text-sm">
             <i class="bi bi-plus-circle me-2"></i> Crear Préstamo
@@ -133,202 +146,236 @@
         </a>
     </div>
 -->
-    
-      <div class="max-w-6xl mx-auto">
+
+    <div class="max-w-6xl mx-auto">
         <header class="mb-8 text-center">
             <h1 class="text-3xl font-bold text-gray-800">Resumen del Financiamiento</h1>
             <p class="text-gray-500">Documento informativo de plan de pagos proyectado</p>
         </header>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            
+
 
             <!-- FORMULARIO DE PARÁMETROS -->
             <div id="form-parametros" class="card p-6 h-fit no-print">
                 <h2 class="text-xl font-semibold mb-2 flex items-center justify-center text-gray-700">
                     <i class="bi bi-sliders2-vertical me-2 text-[#0164fe]"></i> Datos de la Solicitud
 
-                <h2 class="text-xs font-semibold mb-6 flex items-center justify-center text-red-600 no-print">
-                <i class="bi bi-sliders2-vertical me-2"></i>Presiona Tecla F5 para Limpiar los Resultados</h2>
+                    <h2 class="text-xs font-semibold mb-6 flex items-center justify-center text-red-600 no-print">
+                        <i class="bi bi-sliders2-vertical me-2"></i>Presiona Tecla F5 para Limpiar los Resultados
+                    </h2>
 
-   <div class="mt-3 text-right">
-    <button id="btnActualizar"
-        onclick="location.reload()"
-        class="px-1 py-1 rounded bg-blue-600 text-white">
-        Limpiar
-    </button>
-    </div>
-
-                    
-<div class="space-y-2">
-    <label class="block text-sm font-semibold text-gray-600">Nombre del Producto</label>
-    <div class="relative">
-    <input type="text" id="nombre_producto" placeholder="Buscar producto..." autocomplete="off" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-green-100 text-[14px]">
-    <!-- 🔥 DROPDOWN -->
-    <div id="dropdown-productos"
-        class="absolute z-50 w-full bg-white border border-gray-300 rounded-lg mt-1 shadow-lg max-h-60 overflow-y-auto hidden">
-    </div>
-</div>
-
-
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-600">Precio del Producto</label>
-                        <div class="relative mt-1">
-                            <span class="absolute left-3 top-2 text-gray-400">$</span>
-                            <input type="number" id="monto" class="w-full pl-8 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-yellow-100" value=""  placeholder="Monto">
-                        
-                            <h2 class="text-xs font-semibold mb-6 flex items-center justify-center text-blue-600">
-                            <i class="bi bi-sliders2-vertical me-2"></i>Celulares, Tablets y TV llevan licencia de RD$500.00</h2>
-                        </div>
-
-<div class="flex items-center gap-2 mt-2">
-    <input type="checkbox" id="checkLicencia" class="w-4 h-4">
-    <label for="checkLicencia" class="text-sm text-gray-600">
-        Agregar Licencia (RD$500.00)
-    </label>
-</div>
-
-<div id="contenedorLicencia" class="mt-3 ">
-    <label class="block text-sm font-semibold text-gray-600 flex items-center justify-center">Precio del Producto con Licencia</label>
-    <input type="number" id="precioConLicencia"
-        class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:ring-2 focus:ring-blue-500 outline-none bg-blue-100"
-        readonly>
-        
-</div>
-
+                    <div class="mt-3 text-right">
+                        <button id="btnActualizar" onclick="location.reload()"
+                            class="px-1 py-1 rounded bg-blue-600 text-white">
+                            Limpiar
+                        </button>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-4">
+
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-600">Nombre del Producto</label>
+                        <div class="relative">
+                            <input type="text" id="nombre_producto" placeholder="Buscar producto..." autocomplete="off"
+                                class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-green-100 text-[14px]">
+                            <!-- 🔥 DROPDOWN -->
+                            <div id="dropdown-productos"
+                                class="absolute z-50 w-full bg-white border border-gray-300 rounded-lg mt-1 shadow-lg max-h-60 overflow-y-auto hidden">
+                            </div>
+                        </div>
+
+
                         <div>
-                            <label class="block text-sm font-semibold text-gray-600">Inicial Minimo (30%)</label>
-                            <input type="number" id="inicial" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-orange-200" value="" placeholder="Inicial">
+                            <label class="block text-sm font-semibold text-gray-600">Precio del Producto</label>
+                            <div class="relative mt-1">
+                                <span class="absolute left-3 top-2 text-gray-400">$</span>
+                                <input type="number" id="monto"
+                                    class="w-full pl-8 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-yellow-100"
+                                    value="" placeholder="Monto">
+
+                                <h2 class="text-xs font-semibold mb-6 flex items-center justify-center text-blue-600">
+                                    <i class="bi bi-sliders2-vertical me-2"></i>Celulares, Tablets y TV llevan licencia
+                                    de RD$500.00
+                                </h2>
+                            </div>
+
+                            <div class="flex items-center gap-2 mt-2">
+                                <input type="checkbox" id="checkLicencia" class="w-4 h-4">
+                                <label for="checkLicencia" class="text-sm text-gray-600">
+                                    Agregar Licencia (RD$500.00)
+                                </label>
+                            </div>
+
+                            <div class="flex items-center gap-4 mt-2">
+                                <div class="flex items-center gap-2">
+                                    <input type="checkbox" id="checkAndroid" class="w-4 h-4" checked>
+                                    <label for="checkAndroid" class="text-sm text-gray-600 cursor-pointer">
+                                        Android (30%)
+                                    </label>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <input type="checkbox" id="checkIphone" class="w-4 h-4">
+                                    <label for="checkIphone" class="text-sm text-gray-600 cursor-pointer">
+                                        Iphone (50%)
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div id="contenedorLicencia" class="mt-3 ">
+                                <label
+                                    class="block text-sm font-semibold text-gray-600 flex items-center justify-center">Precio
+                                    del Producto con Licencia</label>
+                                <input type="number" id="precioConLicencia"
+                                    class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:ring-2 focus:ring-blue-500 outline-none bg-blue-100"
+                                    readonly>
+
+                            </div>
+
                         </div>
+
+                        <div class="grid grid-cols-[1.6fr_1fr] gap-3">
+                            <div>
+                                <label
+                                    class="block text-[11px] xl:text-xs font-semibold text-gray-600 whitespace-nowrap">Inicial
+                                    Minimo </label>
+                                <input type="number" id="inicial"
+                                    class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-orange-200"
+                                    value="" placeholder="Inicial">
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-[11px] xl:text-xs font-semibold text-gray-600 whitespace-nowrap">Tasa
+                                    Mensual (%)</label>
+                                <input type="number" id="tasa"
+                                    class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-amber-50"
+                                    value="10" step="0.01">
+                            </div>
+
+                            <!-- Este div ahora ocupará el ancho de los dos anteriores juntos -->
+                            <div class="col-span-2">
+                                <label
+                                    class="block text-sm font-semibold text-gray-600 whitespace-nowrap">Accesorios</label>
+                                <input type="number" id="accesorios"
+                                    class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-rose-100"
+                                    value="" step="0.01" placeholder="Accesorios">
+                            </div>
+                        </div>
+
                         <div>
-                            <label class="block text-sm font-semibold text-gray-600">Tasa Mensual (%)</label>
-                            <input type="number" id="tasa" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-amber-50"" value="10" step="0.01">
-                    </div>
+                            <label class="block text-sm font-semibold text-gray-600">Frecuencia de Pago</label>
+                            <select id="frecuencia"
+                                class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-purple-100">
+                                <option value="1">Mensual</option>
 
-                        <!-- Este div ahora ocupará el ancho de los dos anteriores juntos -->
-                        <div class="col-span-2">
-                        <label class="block text-sm font-semibold text-gray-600 whitespace-nowrap">Accesorios</label>
-                        <input type="number" id="accesorios" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-rose-100" value="" step="0.01" placeholder="Accesorios">
+                            </select>
                         </div>
-                    </div>
 
-                   <div>
-                        <label class="block text-sm font-semibold text-gray-600">Frecuencia de Pago</label>
-                        <select id="frecuencia" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-purple-100">
-                            <option value="1">Mensual</option>
-                            
-                        </select>
-                    </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-600">Plazo (Meses)</label>
+                            <input type="number" id="plazo"
+                                class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-orange-50"
+                                value="6">
+                        </div>
 
-                     <div>
-                        <label class="block text-sm font-semibold text-gray-600">Plazo (Meses)</label>
-                        <input type="number" id="plazo" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-orange-50" value="6">
-                    </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-600">Sistema de Amortización</label>
+                            <select id="sistema"
+                                class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-rose-100">
+                                <option value="simple">Simple (Sobre Capital)</option>
+                                <!--  <option value="frances">Francés (Cuota Fija)</option>  -->
+                            </select>
+                        </div>
 
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-600">Sistema de Amortización</label>
-                        <select id="sistema" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-rose-100">
-                            <option value="simple">Simple (Sobre Capital)</option>    
-                            <!--  <option value="frances">Francés (Cuota Fija)</option>  -->
-                        </select>
-                    </div>
-
-                <!--oculte el boton calcular
+                        <!--oculte el boton calcular
                 
                 <button onclick="calcular()" class="w-full bg-[#0164fe] hover:bg-[#0152d1] text-white font-bold py-3 rounded-lg transition shadow-lg">
                 <i class="bi bi-calculator me-2"></i> CALCULAR 
                     </button>
 
                     -->
-                </div>
+                    </div>
             </div>
 
             <!-- RESULTADOS Y CRONOGRAMA -->
             <div class="lg:col-span-2 space-y-6">
 
-            
+
                 <!-- RESUMEN RÁPIDO -->
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
 
-    <!-- Precio Producto -->
-    <div class="card p-4 text-center border-t-4 border-emerald-500 bg-emerald-50">
-        <p class="text-emerald-700 text-xs font-bold uppercase">Precio del Producto</p>
-        <h3 id="res-producto" class="text-2xl font-bold text-emerald-700">RD$0.00</h3>
-    </div>
-    
-    <!-- Accesorios -->
-    <div class="card p-4 text-center border-t-4 border-rose-500 bg-rose-50">
-        <p class="text-rose-700 text-xs font-bold uppercase">Accesorios</p>
-        <h3 id="res-accesorios" class="text-2xl font-bold text-rose-700">RD$0.00</h3>
-    </div>
-    
-    <!-- Inicial -->
-    <div class="card p-4 text-center border-t-4 border-blue-500 bg-blue-50">
-        <p class="text-blue-700 text-xs font-bold uppercase">Inicial</p>
-        <h3 id="res-inicial" class="text-2xl font-bold text-blue-700">RD$0.00</h3>
-    </div>
-    
-    <!-- Monto financiado -->
-    <div class="card p-4 text-center border-t-4 border-purple-500 bg-purple-50">
-        <p class="text-purple-700 text-xs font-bold uppercase">Monto Financiado</p>
-        <h3 id="res-financiar" class="text-2xl font-bold text-purple-700">RD$0.00</h3>
-    </div>
+                    <!-- Precio Producto -->
+                    <div class="card p-4 text-center border-t-4 border-emerald-500 bg-emerald-50">
+                        <p class="text-emerald-700 text-xs font-bold uppercase">Precio del Producto</p>
+                        <h3 id="res-producto" class="text-2xl font-bold text-emerald-700">RD$0.00</h3>
+                    </div>
 
-    <!-- Cuota -->
-    <div class="card p-4 text-center border-t-4 border-orange-500 bg-orange-50">
-        <p class="text-orange-700 text-xs font-bold uppercase">Cuota Fija</p>
-        <h3 id="res-cuota" class="text-2xl font-bold text-orange-700">RD$0.00</h3>
-    </div>
+                    <!-- Accesorios -->
+                    <div class="card p-4 text-center border-t-4 border-rose-500 bg-rose-50">
+                        <p class="text-rose-700 text-xs font-bold uppercase">Accesorios</p>
+                        <h3 id="res-accesorios" class="text-2xl font-bold text-rose-700">RD$0.00</h3>
+                    </div>
 
-    <!-- Cantidad cuotas -->
-    <div class="card p-4 text-center border-t-4 border-amber-800 bg-amber-50">
-        <p class="text-amber-900 text-xs font-bold uppercase">Cantidad de Cuotas</p>
-        <h3 id="res-cuotas" class="text-2xl font-bold text-amber-900">0</h3>
-    </div>
+                    <!-- Inicial -->
+                    <div class="card p-4 text-center border-t-4 border-blue-500 bg-blue-50">
+                        <p class="text-blue-700 text-xs font-bold uppercase">Inicial</p>
+                        <h3 id="res-inicial" class="text-2xl font-bold text-blue-700">RD$0.00</h3>
+                    </div>
 
-    <!-- Intereses -->
-    <div class="card p-4 text-center border-t-4 border-yellow-400 bg-yellow-50">
-        <p class="text-yellow-700 text-xs font-bold uppercase">Total Intereses</p>
-        <h3 id="res-interes" class="text-2xl font-bold text-yellow-700">RD$0.00</h3>
-    </div>
+                    <!-- Monto financiado -->
+                    <div class="card p-4 text-center border-t-4 border-purple-500 bg-purple-50">
+                        <p class="text-purple-700 text-xs font-bold uppercase">Monto Financiado</p>
+                        <h3 id="res-financiar" class="text-2xl font-bold text-purple-700">RD$0.00</h3>
+                    </div>
 
-    <!-- Total -->
-    <div class="card p-4 text-center border-t-4 border-gray-500 bg-gray-100">
-        <p class="text-gray-700 text-xs font-bold uppercase">Total a Pagar</p>
-        <h3 id="res-total" class="text-2xl font-bold text-gray-800">RD$0.00</h3>
-    </div>
+                    <!-- Cuota -->
+                    <div class="card p-4 text-center border-t-4 border-orange-500 bg-orange-50">
+                        <p class="text-orange-700 text-xs font-bold uppercase">Cuota Fija</p>
+                        <h3 id="res-cuota" class="text-2xl font-bold text-orange-700">RD$0.00</h3>
+                    </div>
 
-</div>
+                    <!-- Cantidad cuotas -->
+                    <div class="card p-4 text-center border-t-4 border-amber-800 bg-amber-50">
+                        <p class="text-amber-900 text-xs font-bold uppercase">Cantidad de Cuotas</p>
+                        <h3 id="res-cuotas" class="text-2xl font-bold text-amber-900">0</h3>
+                    </div>
 
-<div class="mt-4 rounded-xl border border-gray-200 bg-white shadow-sm p-4 no-print">
-    <div class="flex items-center justify-between mb-2">
-        <h3 class="text-sm md:text-base font-semibold text-gray-700">
-            Vista previa del mensaje
-        </h3>
+                    <!-- Intereses -->
+                    <div class="card p-4 text-center border-t-4 border-yellow-400 bg-yellow-50">
+                        <p class="text-yellow-700 text-xs font-bold uppercase">Total Intereses</p>
+                        <h3 id="res-interes" class="text-2xl font-bold text-yellow-700">RD$0.00</h3>
+                    </div>
 
-        <button
-            type="button"
-            id="copiar-preview"
-            class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition">
-            Copiar
-        </button>
-    </div>
+                    <!-- Total -->
+                    <div class="card p-4 text-center border-t-4 border-gray-500 bg-gray-100">
+                        <p class="text-gray-700 text-xs font-bold uppercase">Total a Pagar</p>
+                        <h3 id="res-total" class="text-2xl font-bold text-gray-800">RD$0.00</h3>
+                    </div>
 
-    <textarea
-        id="preview-whatsapp"
-        readonly
-        class="w-full min-h-[300px] rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-700 leading-6 outline-none resize-y"></textarea>
-</div>
+                </div>
+
+                <div class="mt-4 rounded-xl border border-gray-200 bg-white shadow-sm p-4 no-print">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-sm md:text-base font-semibold text-gray-700">
+                            Vista previa del mensaje
+                        </h3>
+
+                        <button type="button" id="copiar-preview"
+                            class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition">
+                            Copiar
+                        </button>
+                    </div>
+
+                    <textarea id="preview-whatsapp" readonly
+                        class="w-full min-h-[300px] rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-700 leading-6 outline-none resize-y"></textarea>
+                </div>
 
 
                 <!-- TABLA -->
                 <div class="card overflow-hidden">
-                    <div class="p-1 bg-gray-5000 border-b flex flex-col gap-3 md:flex-row md:justify-between md:items-center">
-<!--   <h2 class="font-bold text-gray-700"><i class="bi bi-table me-2"></i>Tabla de Amortización</h2> -->
-<!--                   
+                    <div
+                        class="p-1 bg-gray-5000 border-b flex flex-col gap-3 md:flex-row md:justify-between md:items-center">
+                        <!--   <h2 class="font-bold text-gray-700"><i class="bi bi-table me-2"></i>Tabla de Amortización</h2> -->
+                        <!--                   
     <div class="flex flex-col sm:flex-row gap-2 no-print w-full md:w-auto">
     <button onclick="window.print()" 
     class="w-full sm:w-auto text-sm bg-gray-700 hover:bg-gray-800 text-white px-4 py-2 rounded-lg font-bold transition">
@@ -341,43 +388,43 @@
     </button>
     </div>
 -->
-    
-<div class="w-full md:w-64 mx-auto flex flex-col items-center">
 
-    <div class="relative mt-1 w-full">
-        <span class="absolute left-3 top-2 text-gray-400">
-            <i class="bi bi-whatsapp"></i>
-        </span>
+                        <div class="w-full md:w-64 mx-auto flex flex-col items-center">
 
-        <input type="tel" id="telefono_cliente"
-            class="w-full pl-9 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 outline-none text-center no-print bg-green-200"
-            placeholder="ej. 8091234567">
-    </div>
+                            <div class="relative mt-1 w-full">
+                                <span class="absolute left-3 top-2 text-gray-400">
+                                    <i class="bi bi-whatsapp"></i>
+                                </span>
 
-    <div class="text-[10px] text-gray-500 mt-1 text-center no-print">
-        Incluya el código de área sin el signo +1 y sin guiones
-    </div>
+                                <input type="tel" id="telefono_cliente"
+                                    class="w-full pl-9 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 outline-none text-center no-print bg-green-200"
+                                    placeholder="ej. 8091234567">
+                            </div>
 
-    
-    <div class="flex justify-center gap-2 mt-4">
-    <button onclick="copiarWhatsApp()" 
-        class="text-sm bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-bold transition flex items-center no-print">
-        <i class="bi bi-whatsapp me-1"></i> WhatsApp
-    </button>
-    
-    <button onclick="window.print()" 
-        class="text-sm bg-gray-700 hover:bg-gray-800 text-white px-4 py-2 rounded-lg font-bold transition flex items-center no-print">
-        <i class="bi bi-printer me-1"></i> Imprimir
-    </button>
-    </div>
-
-</div>
-
-</div>
+                            <div class="text-[10px] text-gray-500 mt-1 text-center no-print">
+                                Incluya el código de área sin el signo +1 y sin guiones
+                            </div>
 
 
+                            <div class="flex justify-center gap-2 mt-4">
+                                <button onclick="copiarWhatsApp()"
+                                    class="text-sm bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-bold transition flex items-center no-print">
+                                    <i class="bi bi-whatsapp me-1"></i> WhatsApp
+                                </button>
 
-<!-- 
+                                <button onclick="window.print()"
+                                    class="text-sm bg-gray-700 hover:bg-gray-800 text-white px-4 py-2 rounded-lg font-bold transition flex items-center no-print">
+                                    <i class="bi bi-printer me-1"></i> Imprimir
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- 
 <div class="card overflow-hidden">
 <h2 class="font-bold text-gray-700"><i class="bi bi-table me-2"></i>Tabla de Amortización</h2>
 
@@ -412,518 +459,567 @@
         });
 
 
-// ===============================
-// 🔥 AQUI EMPIEZA TODO RAYMOND
-// ===============================
-document.addEventListener('DOMContentLoaded', function () {
+        // ===============================
+        // 🔥 AQUI EMPIEZA TODO RAYMOND
+        // ===============================
+        document.addEventListener('DOMContentLoaded', function () {
 
-    cargarProductos();
-    inicializarEventos();
-    inicializarEnter();
-    activarDropdown();
-    inicializarPreviewWhatsApp();
+            cargarProductos();
+            inicializarEventos();
+            activarDropdown();
+            inicializarEnter();
+            inicializarPreviewWhatsApp();
 
-    const esPWA = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+            const esPWA = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
 
-    if (esPWA) {
-        const btn = document.getElementById('btnActualizar');
-        if (btn) {
-            btn.classList.remove('hidden');
-        }
-    }
-
-    calcular();
-});
-
-// ===============================
-// 🔥 VARIABLES GLOBALES
-// ===============================
-let productos = [];
-let indiceActivo = -1;
-
-
-// ===============================
-// 🔥 ENFOCAR INPUT (SIN ABRIR DROPDOWN)
-// ===============================
-function enfocarProductoInicial() {
-    const input = document.getElementById('nombre_producto');
-    if (!input) return;
-
-    setTimeout(() => {
-        input.focus();
-        input.select();
-    }, 80);
-}
-
-// ===============================
-// 🔥 CARGAR PRODUCTOS (CACHE + FETCH)
-// ===============================
-// ===============================
-// 🔥 CARGAR PRODUCTOS (CACHE + EXPIRACIÓN + FETCH)
-// ===============================
-function cargarProductos() {
-
-    const CACHE_KEY = 'productos';
-    const CACHE_TIME_KEY = 'productos_time';
-    const EXPIRACION = 1000 * 60 * 1; // 10 minutos
-
-    const cache = localStorage.getItem(CACHE_KEY);
-    const cacheTime = Number(localStorage.getItem(CACHE_TIME_KEY) || 0);
-    const ahora = Date.now();
-
-    // 🔥 1. cargar cache rápido
-    if (cache) {
-        try {
-            productos = JSON.parse(cache) || [];
-        } catch (e) {
-            productos = [];
-        }
-    }
-
-    // 🔥 2. enfocar input (sin abrir dropdown)
-    setTimeout(() => {
-        enfocarProductoInicial();
-    }, 80);
-
-    // 🔥 3. si cache aún válido, no consultar Sheets
-    if (cache && cacheTime && (ahora - cacheTime < EXPIRACION)) {
-        console.log('⚡ Productos desde cache');
-        return;
-    }
-
-    // 🔥 4. actualizar desde Sheets
-    fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vSWaRFQ7at60liEuEBqUPbHstZ3xyoygWpzJ1-V_XG4loTeDGztXJtfx-TiMZdUyrg7wSFsoimiiZQb/pub?output=csv')
-        .then(res => res.text())
-        .then(data => {
-
-            const lineas = data.split('\n').filter(l => l.trim());
-            lineas.shift();
-
-            const usados = new Set();
-            const nuevosProductos = [];
-
-            lineas.forEach(fila => {
-
-                const columnas = fila.split(',');
-
-                const nombre = (columnas[0] || '').trim();
-                const precioRaw = (columnas[1] || '').trim();
-
-                if (!nombre) return;
-
-                const key = nombre.toLowerCase();
-
-                if (usados.has(key)) return;
-                usados.add(key);
-
-                nuevosProductos.push({
-                    nombre,
-                    precio: precioRaw ? Number(precioRaw) || 0 : 0
-                });
-            });
-
-            // 🔥 reemplazar productos completamente
-            productos = nuevosProductos;
-
-            localStorage.setItem(CACHE_KEY, JSON.stringify(nuevosProductos));
-            localStorage.setItem(CACHE_TIME_KEY, Date.now().toString());
-
-            console.log('🔄 Productos actualizados desde Sheets');
-        })
-        .catch(err => {
-            console.error('❌ Error cargando productos:', err);
-        });
-}
-
-// ===============================
-// 🔥 ACTUALIZAR INICIAL
-// ===============================
-function actualizarInicial() {
-    const monto = parseFloat(document.getElementById('monto').value) || 0;
-    const inicial = document.getElementById('inicial');
-
-    if (inicial) {
-        inicial.value = (monto * 0.30).toFixed(2);
-    }
-}
-
-
-// ===============================
-// 🔥 EVENTOS GENERALES
-// ===============================
-function inicializarEventos() {
-
-    const campos = ['monto','inicial','tasa','plazo','frecuencia','accesorios','sistema'];
-
-    campos.forEach(id => {
-
-        const el = document.getElementById(id);
-        if (!el) return;
-
-        const evento = el.tagName === 'SELECT' ? 'change' : 'input';
-
-        el.addEventListener(evento, function () {
-
-            if (id === 'monto') {
-                actualizarInicial();
+            if (esPWA) {
+                const btn = document.getElementById('btnActualizar');
+                if (btn) {
+                    btn.classList.remove('hidden');
+                }
             }
 
             calcular();
         });
-    });
 
-    const check = document.getElementById('checkLicencia');
-    const contenedor = document.getElementById('contenedorLicencia');
-
-    if (check) {
-        check.addEventListener('change', function () {
-
-            if (contenedor) {
-                contenedor.classList.toggle('hidden', !this.checked);
-            }
-
-            calcular();
-        });
-    }
-}
+        // ===============================
+        // 🔥 VARIABLES GLOBALES
+        // ===============================
+        let productos = [];
+        let indiceActivo = -1;
 
 
-// ===============================
-// 🔥 DROPDOWN PRO
-// ===============================
-function activarDropdown() {
+        // ===============================
+        // 🔥 ENFOCAR INPUT (SIN ABRIR DROPDOWN)
+        // ===============================
+        function enfocarProductoInicial() {
+            const input = document.getElementById('nombre_producto');
+            if (!input) return;
 
-    const input = document.getElementById('nombre_producto');
-    if (!input) return;
-
-    let dropdown = document.createElement('div');
-    dropdown.className = 'dropdown-productos';
-
-    Object.assign(dropdown.style, {
-        position: 'absolute',
-        background: '#fff',
-        border: '1px solid #ddd',
-        borderRadius: '10px',
-        width: '600px',
-        maxHeight: '350px',
-        overflowY: 'auto',
-        zIndex: '9999',
-        display: 'none',
-        boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
-        fontSize: '14px'
-    });
-
-    input.parentNode.appendChild(dropdown);
-
-    // ===============================
-    // 🔥 RENDER
-    // ===============================
-    function render(valor = '') {
-
-        dropdown.innerHTML = '';
-        indiceActivo = -1;
-
-    const texto = valor.toLowerCase().trim();
-    const palabras = texto.split(/\s+/).filter(Boolean);
-
-    const filtrados = productos.filter(p => {
-    const nombre = p.nombre.toLowerCase();
-
-    return palabras.every(palabra => nombre.includes(palabra));
-});
-
-        filtrados.forEach((p, index) => {
-
-            const item = document.createElement('div');
-
-            item.innerText = (p.precio && !isNaN(p.precio))
-                ? `${p.nombre} - $${p.precio}`
-                : p.nombre;
-
-            Object.assign(item.style, {
-                padding: '10px 14px',
-                cursor: 'pointer',
-                whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis'
-            });
-
-            item.addEventListener('mouseenter', () => {
-                indiceActivo = index;
-                actualizarHighlight();
-            });
-
-            item.addEventListener('click', () => seleccionarProducto(p));
-
-            dropdown.appendChild(item);
-        });
-
-        dropdown.style.display = filtrados.length ? 'block' : 'none';
-    }
-
-    // ===============================
-    // 🔥 HIGHLIGHT
-    // ===============================
-    function actualizarHighlight() {
-        Array.from(dropdown.children).forEach((item, i) => {
-            item.style.background = i === indiceActivo ? '#2563eb' : '#fff';
-            item.style.color = i === indiceActivo ? '#fff' : '#000';
-        });
-    }
-
-    // ===============================
-    // 🔥 SCROLL AUTO
-    // ===============================
-    function scrollToActivo() {
-        const item = dropdown.children[indiceActivo];
-        if (!item) return;
-
-        item.scrollIntoView({
-            block: 'nearest',
-            behavior: 'smooth'
-        });
-    }
-
-    // ===============================
-    // 🔥 INPUT
-    // ===============================
-    input.addEventListener('input', function () {
-        render(this.value);
-    });
-
-    // 🔥 clic sí abre dropdown
-    input.addEventListener('click', function () {
-        render(this.value);
-    });
-
-    // ===============================
-    // 🔥 TECLADO
-    // ===============================
-    input.addEventListener('keydown', function (e) {
-
-        const items = dropdown.children;
-
-        if (e.key === ' ') {
-            render(input.value);
+            setTimeout(() => {
+                input.focus();
+                input.select();
+            }, 80);
         }
 
-        if (e.key === 'ArrowDown') {
-            if (dropdown.style.display === 'none') {
-                render(input.value);
+        // ===============================
+        // 🔥 CARGAR PRODUCTOS (CACHE + FETCH)
+        // ===============================
+        // ===============================
+        // 🔥 CARGAR PRODUCTOS (CACHE + EXPIRACIÓN + FETCH)
+        // ===============================
+        function cargarProductos() {
+
+            const CACHE_KEY = 'productos';
+            const CACHE_TIME_KEY = 'productos_time';
+            const EXPIRACION = 1000 * 60 * 1; // 10 minutos
+
+            const cache = localStorage.getItem(CACHE_KEY);
+            const cacheTime = Number(localStorage.getItem(CACHE_TIME_KEY) || 0);
+            const ahora = Date.now();
+
+            // 🔥 1. cargar cache rápido
+            if (cache) {
+                try {
+                    productos = JSON.parse(cache) || [];
+                } catch (e) {
+                    productos = [];
+                }
+            }
+
+            // 🔥 2. enfocar input (sin abrir dropdown)
+            setTimeout(() => {
+                enfocarProductoInicial();
+            }, 80);
+
+            // 🔥 3. si cache aún válido, no consultar Sheets
+            if (cache && cacheTime && (ahora - cacheTime < EXPIRACION)) {
+                console.log('⚡ Productos desde cache');
                 return;
             }
 
-            e.preventDefault();
+            // 🔥 4. actualizar desde Sheets
+            fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vSWaRFQ7at60liEuEBqUPbHstZ3xyoygWpzJ1-V_XG4loTeDGztXJtfx-TiMZdUyrg7wSFsoimiiZQb/pub?output=csv')
+                .then(res => res.text())
+                .then(data => {
 
-            indiceActivo = Math.min(indiceActivo + 1, items.length - 1);
-            actualizarHighlight();
-            scrollToActivo();
+                    const lineas = data.split('\n').filter(l => l.trim());
+                    lineas.shift();
+
+                    const usados = new Set();
+                    const nuevosProductos = [];
+
+                    lineas.forEach(fila => {
+
+                        const columnas = fila.split(',');
+
+                        const nombre = (columnas[0] || '').trim();
+                        const precioRaw = (columnas[1] || '').trim();
+
+                        if (!nombre) return;
+
+                        const key = nombre.toLowerCase();
+
+                        if (usados.has(key)) return;
+                        usados.add(key);
+
+                        nuevosProductos.push({
+                            nombre,
+                            precio: precioRaw ? Number(precioRaw) || 0 : 0
+                        });
+                    });
+
+                    // 🔥 reemplazar productos completamente
+                    productos = nuevosProductos;
+
+                    localStorage.setItem(CACHE_KEY, JSON.stringify(nuevosProductos));
+                    localStorage.setItem(CACHE_TIME_KEY, Date.now().toString());
+
+                    console.log('🔄 Productos actualizados desde Sheets');
+                })
+                .catch(err => {
+                    console.error('❌ Error cargando productos:', err);
+                });
         }
 
-        if (e.key === 'ArrowUp') {
-            if (dropdown.style.display === 'none') return;
+        // ===============================
+        // 🔥 ACTUALIZAR INICIAL
+        // ===============================
+        function actualizarInicial() {
+            const monto = parseFloat(document.getElementById('monto').value) || 0;
+            const inicial = document.getElementById('inicial');
+            const esIphone = document.getElementById('checkIphone')?.checked;
+            const porcentaje = esIphone ? 0.50 : 0.30;
 
-            e.preventDefault();
-
-            indiceActivo = Math.max(indiceActivo - 1, 0);
-            actualizarHighlight();
-            scrollToActivo();
-        }
-
-        if (e.key === 'Enter') {
-            if (dropdown.style.display === 'none') return;
-
-            e.preventDefault();
-
-            if (items[indiceActivo]) {
-                const nombre = items[indiceActivo].innerText.split(' - ')[0];
-                const producto = productos.find(p => p.nombre === nombre);
-
-                if (producto) {
-                    seleccionarProducto(producto);
-                }
+            if (inicial) {
+                inicial.placeholder = esIphone ? 'Inicial (50%)' : 'Inicial (30%)';
+                inicial.value = monto > 0 ? (monto * porcentaje).toFixed(2) : '';
             }
         }
-    });
-
-    // ===============================
-    // 🔥 CERRAR
-    // ===============================
-    document.addEventListener('click', function (e) {
-        if (!dropdown.contains(e.target) && e.target !== input) {
-            dropdown.style.display = 'none';
-        }
-    });
-}
 
 
-// ===============================
-// 🔥 HIGHLIGHT
-// ===============================
-function actualizarHighlight(dropdown) {
+        // ===============================
+        // 🔥 EVENTOS GENERALES
+        // ===============================
+        function inicializarEventos() {
 
-    const items = dropdown.children;
+            const campos = ['monto', 'inicial', 'tasa', 'plazo', 'frecuencia', 'accesorios', 'sistema'];
 
-    Array.from(items).forEach((item, i) => {
-        item.style.background = i === indiceActivo ? '#2563eb' : '#fff';
-        item.style.color = i === indiceActivo ? '#fff' : '#000';
-    });
-}
+            campos.forEach(id => {
 
+                const el = document.getElementById(id);
+                if (!el) return;
 
-// ===============================
-// 🔥 SCROLL AUTO
-// ===============================
-function scrollToActivo(dropdown) {
+                const evento = el.tagName === 'SELECT' ? 'change' : 'input';
 
-    const item = dropdown.children[indiceActivo];
-    if (!item) return;
+                el.addEventListener(evento, function () {
 
-    item.scrollIntoView({ block: 'nearest' });
-}
+                    if (id === 'monto') {
+                        actualizarInicial();
+                    }
 
+                    calcular();
+                });
+            });
 
-// ===============================
-// 🔥 SELECCIONAR PRODUCTO
-// ===============================
-function seleccionarProducto(producto) {
+            const check = document.getElementById('checkLicencia');
+            const contenedor = document.getElementById('contenedorLicencia');
 
-    const input = document.getElementById('nombre_producto');
-    const monto = document.getElementById('monto');
+            if (check) {
+                check.addEventListener('change', function () {
 
-    input.value = producto.nombre;
-    monto.value = producto.precio;
+                    if (contenedor) {
+                        contenedor.classList.toggle('hidden', !this.checked);
+                    }
 
-    actualizarInicial();
-    calcular();
-
-    document.querySelector('.dropdown-productos').style.display = 'none';
-
-    monto.focus();
-    monto.select();
-}
-
-
-// ===============================
-// 🔥 ENTER NAVEGACIÓN
-// ===============================
-function inicializarEnter() {
-
-    const orden = [
-        'nombre_producto',
-        'monto',
-        'inicial',
-        'tasa',
-        'accesorios',
-        'plazo',
-        'frecuencia',
-        'telefono_cliente'
-    ];
-
-    orden.forEach((id, index) => {
-
-        const campo = document.getElementById(id);
-        if (!campo) return;
-
-        campo.addEventListener('keydown', function (e) {
-
-            if (e.key !== 'Enter') return;
-
-            e.preventDefault();
-
-            const siguienteId = orden[index + 1];
-
-            if (siguienteId) {
-                const siguiente = document.getElementById(siguienteId);
-
-                if (siguiente) {
-                    siguiente.focus();
-                    if (typeof siguiente.select === 'function') siguiente.select();
-                }
-            } else {
-                copiarWhatsApp();
+                    calcular();
+                });
             }
-        });
-    });
-}
+
+            const checkAndroid = document.getElementById('checkAndroid');
+            const checkIphone = document.getElementById('checkIphone');
+
+            if (checkAndroid && checkIphone) {
+                checkAndroid.addEventListener('change', function () {
+                    if (this.checked) {
+                        checkIphone.checked = false;
+                    } else {
+                        this.checked = true;
+                    }
+                    actualizarInicial();
+                    calcular();
+                });
+
+                checkIphone.addEventListener('change', function () {
+                    if (this.checked) {
+                        checkAndroid.checked = false;
+                    } else {
+                        checkAndroid.checked = true;
+                    }
+                    actualizarInicial();
+                    calcular();
+                });
+            }
+        }
 
 
-// ===============================
-// 🔥 CALCULAR 
-// ===============================
-function calcular() {
+        // ===============================
+        // 🔥 DROPDOWN PRO
+        // ===============================
+        function activarDropdown() {
 
-    const montoBase = Number(document.getElementById('monto').value) || 0;
-    const inicial = Number(document.getElementById('inicial').value) || 0;
-    const accesorios = Number(document.getElementById('accesorios').value) || 0;
+            const input = document.getElementById('nombre_producto');
+            if (!input) return;
 
-    const licenciaExtra = document.getElementById('checkLicencia')?.checked ? 500 : 0;
-    const precioFinalProducto = montoBase + licenciaExtra + accesorios;
+            let dropdown = document.createElement('div');
+            dropdown.className = 'dropdown-productos';
 
-    if (inicial > precioFinalProducto) {
-    mostrarError('⚠️ El pago inicial no puede ser mayor al precio del producto');
-    return;
-}
+            Object.assign(dropdown.style, {
+                position: 'absolute',
+                background: '#fff',
+                border: '1px solid #ddd',
+                borderRadius: '10px',
+                width: '600px',
+                maxHeight: '350px',
+                overflowY: 'auto',
+                zIndex: '9999',
+                display: 'none',
+                boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
+                fontSize: '14px'
+            });
 
-function mostrarError(msg) {
-    document.getElementById('tabla-body').innerHTML = `
+            input.parentNode.appendChild(dropdown);
+
+            let filtradosActuales = [];
+
+            // ===============================
+            // 🔥 RENDER
+            // ===============================
+            function render(valor = '') {
+
+                dropdown.innerHTML = '';
+                indiceActivo = -1;
+
+                const texto = valor.toLowerCase().trim();
+                const palabras = texto.split(/\s+/).filter(Boolean);
+
+                filtradosActuales = productos.filter(p => {
+                    const nombre = p.nombre.toLowerCase();
+
+                    return palabras.every(palabra => nombre.includes(palabra));
+                });
+
+                filtradosActuales.forEach((p, index) => {
+
+                    const item = document.createElement('div');
+
+                    item.innerText = (p.precio && !isNaN(p.precio))
+                        ? `${p.nombre} - $${p.precio}`
+                        : p.nombre;
+
+                    Object.assign(item.style, {
+                        padding: '10px 14px',
+                        cursor: 'pointer',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis'
+                    });
+
+                    item.addEventListener('mouseenter', () => {
+                        indiceActivo = index;
+                        actualizarHighlight();
+                    });
+
+                    item.addEventListener('click', () => seleccionarProducto(p));
+
+                    dropdown.appendChild(item);
+                });
+
+                dropdown.style.display = filtradosActuales.length ? 'block' : 'none';
+            }
+
+            // ===============================
+            // 🔥 HIGHLIGHT
+            // ===============================
+            function actualizarHighlight() {
+                Array.from(dropdown.children).forEach((item, i) => {
+                    item.style.background = i === indiceActivo ? '#2563eb' : '#fff';
+                    item.style.color = i === indiceActivo ? '#fff' : '#000';
+                });
+            }
+
+            // ===============================
+            // 🔥 SCROLL AUTO (SOLO DENTRO DEL DROPDOWN)
+            // ===============================
+            function scrollToActivo() {
+                const item = dropdown.children[indiceActivo];
+                if (!item) return;
+
+                const itemRect = item.getBoundingClientRect();
+                const dropRect = dropdown.getBoundingClientRect();
+
+                if (itemRect.top < dropRect.top) {
+                    dropdown.scrollTop -= (dropRect.top - itemRect.top);
+                } else if (itemRect.bottom > dropRect.bottom) {
+                    dropdown.scrollTop += (itemRect.bottom - dropRect.bottom);
+                }
+            }
+
+            // ===============================
+            // 🔥 INPUT
+            // ===============================
+            input.addEventListener('input', function () {
+                render(this.value);
+            });
+
+            // 🔥 clic sí abre dropdown
+            input.addEventListener('click', function () {
+                render(this.value);
+            });
+
+            // ===============================
+            // 🔥 TECLADO
+            // ===============================
+            input.addEventListener('keydown', function (e) {
+
+                const items = dropdown.children;
+                const estaAbierto = dropdown.style.display !== 'none' && items.length > 0;
+
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+
+                    if (!estaAbierto) {
+                        render(input.value);
+                        if (dropdown.children.length > 0) {
+                            indiceActivo = 0;
+                            actualizarHighlight();
+                            scrollToActivo();
+                        }
+                        return;
+                    }
+
+                    indiceActivo = Math.min(indiceActivo + 1, items.length - 1);
+                    actualizarHighlight();
+                    scrollToActivo();
+                }
+
+                if (e.key === 'ArrowUp') {
+                    if (!estaAbierto) return;
+
+                    e.preventDefault();
+
+                    indiceActivo = indiceActivo <= 0 ? 0 : indiceActivo - 1;
+                    actualizarHighlight();
+                    scrollToActivo();
+                }
+
+                if (e.key === 'Escape') {
+                    if (estaAbierto) {
+                        dropdown.style.display = 'none';
+                        indiceActivo = -1;
+                    }
+                }
+
+                if (e.key === 'Enter') {
+                    if (!estaAbierto) return;
+
+                    if (indiceActivo >= 0 && filtradosActuales[indiceActivo]) {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                        seleccionarProducto(filtradosActuales[indiceActivo]);
+                    } else {
+                        dropdown.style.display = 'none';
+                        indiceActivo = -1;
+                    }
+                }
+            });
+
+            // ===============================
+            // 🔥 CERRAR
+            // ===============================
+            document.addEventListener('click', function (e) {
+                if (!dropdown.contains(e.target) && e.target !== input) {
+                    dropdown.style.display = 'none';
+                }
+            });
+        }
+
+
+        // ===============================
+        // 🔥 HIGHLIGHT
+        // ===============================
+        function actualizarHighlight(dropdown) {
+
+            const items = dropdown.children;
+
+            Array.from(items).forEach((item, i) => {
+                item.style.background = i === indiceActivo ? '#2563eb' : '#fff';
+                item.style.color = i === indiceActivo ? '#fff' : '#000';
+            });
+        }
+
+
+        // ===============================
+        // 🔥 SCROLL AUTO
+        // ===============================
+        function scrollToActivo(dropdown) {
+
+            const item = dropdown.children[indiceActivo];
+            if (!item) return;
+
+            item.scrollIntoView({ block: 'nearest' });
+        }
+
+
+        // ===============================
+        // 🔥 SELECCIONAR PRODUCTO
+        // ===============================
+        function seleccionarProducto(producto) {
+
+            const input = document.getElementById('nombre_producto');
+            const monto = document.getElementById('monto');
+
+            input.value = producto.nombre;
+            monto.value = producto.precio;
+
+            actualizarInicial();
+            calcular();
+
+            document.querySelector('.dropdown-productos').style.display = 'none';
+            indiceActivo = -1;
+
+            monto.focus();
+            monto.select();
+        }
+
+
+        // ===============================
+        // 🔥 ENTER NAVEGACIÓN
+        // ===============================
+        function inicializarEnter() {
+
+            const orden = [
+                'nombre_producto',
+                'monto',
+                'inicial',
+                'tasa',
+                'accesorios',
+                'plazo',
+                'frecuencia',
+                'telefono_cliente'
+            ];
+
+            orden.forEach((id, index) => {
+
+                const campo = document.getElementById(id);
+                if (!campo) return;
+
+                campo.addEventListener('keydown', function (e) {
+
+                    if (e.key !== 'Enter') return;
+
+                    if (id === 'nombre_producto') {
+                        const dd = document.querySelector('.dropdown-productos');
+                        if (dd && dd.style.display !== 'none' && indiceActivo >= 0) {
+                            return;
+                        }
+                    }
+
+                    e.preventDefault();
+
+                    const siguienteId = orden[index + 1];
+
+                    if (siguienteId) {
+                        const siguiente = document.getElementById(siguienteId);
+
+                        if (siguiente) {
+                            siguiente.focus();
+                            if (typeof siguiente.select === 'function') siguiente.select();
+                        }
+                    } else {
+                        copiarWhatsApp();
+                    }
+                });
+            });
+        }
+
+
+        // ===============================
+        // 🔥 CALCULAR 
+        // ===============================
+        function calcular() {
+
+            const montoBase = Number(document.getElementById('monto').value) || 0;
+            const inicial = Number(document.getElementById('inicial').value) || 0;
+            const accesorios = Number(document.getElementById('accesorios').value) || 0;
+
+            const licenciaExtra = document.getElementById('checkLicencia')?.checked ? 500 : 0;
+            const precioFinalProducto = montoBase + licenciaExtra + accesorios;
+
+            if (inicial > precioFinalProducto) {
+                mostrarError('⚠️ El pago inicial no puede ser mayor al precio del producto');
+                return;
+            }
+
+            function mostrarError(msg) {
+                document.getElementById('tabla-body').innerHTML = `
         <tr>
             <td colspan="5" class="text-center text-red-500 font-bold">
                 ${msg}
             </td>
         </tr>`;
-}
+            }
 
-    const tasaMensual = Number(document.getElementById('tasa').value) / 100;
-    const mesesPlazo = Number(document.getElementById('plazo').value) || 0;
-    const frecuenciaFactor = Number(document.getElementById('frecuencia').value);
-    const sistema = document.getElementById('sistema').value;
+            const tasaMensual = Number(document.getElementById('tasa').value) / 100;
+            const mesesPlazo = Number(document.getElementById('plazo').value) || 0;
+            const frecuenciaFactor = Number(document.getElementById('frecuencia').value);
+            const sistema = document.getElementById('sistema').value;
 
-    const capitalAFinanciar = precioFinalProducto - inicial;
+            const capitalAFinanciar = precioFinalProducto - inicial;
 
-    const numeroPagos = mesesPlazo * frecuenciaFactor;
-    const tasaPeriodica = tasaMensual / frecuenciaFactor;
+            const numeroPagos = mesesPlazo * frecuenciaFactor;
+            const tasaPeriodica = tasaMensual / frecuenciaFactor;
 
-    const frecTxt = document.getElementById('frecuencia').selectedOptions[0].text;
-    const textoCuotas = `${numeroPagos} (${frecTxt})`;
+            const frecTxt = document.getElementById('frecuencia').selectedOptions[0].text;
+            const textoCuotas = `${numeroPagos} (${frecTxt})`;
 
-    if (capitalAFinanciar <= 0 || numeroPagos <= 0) return;
+            if (capitalAFinanciar <= 0 || numeroPagos <= 0) return;
 
-    const f = new Intl.NumberFormat('en-US', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    });
+            const f = new Intl.NumberFormat('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
 
-    let cuotaBase = sistema === 'frances'
-        ? (capitalAFinanciar * tasaPeriodica) / (1 - Math.pow(1 + tasaPeriodica, -numeroPagos))
-        : (capitalAFinanciar / numeroPagos) + (capitalAFinanciar * tasaPeriodica);
+            let cuotaBase = sistema === 'frances'
+                ? (capitalAFinanciar * tasaPeriodica) / (1 - Math.pow(1 + tasaPeriodica, -numeroPagos))
+                : (capitalAFinanciar / numeroPagos) + (capitalAFinanciar * tasaPeriodica);
 
-    const cuotaFija = Math.round(cuotaBase);
+            const cuotaFija = Math.round(cuotaBase);
 
-    let saldo = capitalAFinanciar;
-    let totalInteres = 0;
-    let totalPagos = 0;
-    let filasHtml = '';
+            let saldo = capitalAFinanciar;
+            let totalInteres = 0;
+            let totalPagos = 0;
+            let filasHtml = '';
 
-    for (let i = 1; i <= numeroPagos; i++) {
+            for (let i = 1; i <= numeroPagos; i++) {
 
-        const interesPagar = sistema === 'frances'
-            ? saldo * tasaPeriodica
-            : capitalAFinanciar * tasaPeriodica;
+                const interesPagar = sistema === 'frances'
+                    ? saldo * tasaPeriodica
+                    : capitalAFinanciar * tasaPeriodica;
 
-        let capitalPagar = cuotaFija - interesPagar;
+                let capitalPagar = cuotaFija - interesPagar;
 
-        if (i === numeroPagos) {
-            capitalPagar = saldo;
-        }
+                if (i === numeroPagos) {
+                    capitalPagar = saldo;
+                }
 
-        saldo -= capitalPagar;
-        totalInteres += interesPagar;
-        totalPagos += cuotaFija;
+                saldo -= capitalPagar;
+                totalInteres += interesPagar;
+                totalPagos += cuotaFija;
 
 
-// tabla de calculo
-filasHtml += `
+                // tabla de calculo
+                filasHtml += `
 <tr class="hover:bg-blue-50 transition-colors text-xs md:text-sm">
     <td class="px-3 md:px-4 py-2 md:py-3 font-semibold text-black-400 text-center">
         ${i}
@@ -946,80 +1042,80 @@ filasHtml += `
     </td>
 </tr>
 `;
-}
+            }
 
 
-    const totalFinal = totalPagos + inicial;
+            const totalFinal = totalPagos + inicial;
 
-    document.getElementById('tabla-body').innerHTML = filasHtml;
+            document.getElementById('tabla-body').innerHTML = filasHtml;
 
-    document.getElementById('res-cuota').innerText = f.format(cuotaFija);
-    document.getElementById('res-financiar').innerText = f.format(capitalAFinanciar);
-    document.getElementById('res-interes').innerText = f.format(totalInteres);
-    document.getElementById('res-total').innerText = f.format(totalFinal);
+            document.getElementById('res-cuota').innerText = f.format(cuotaFija);
+            document.getElementById('res-financiar').innerText = f.format(capitalAFinanciar);
+            document.getElementById('res-interes').innerText = f.format(totalInteres);
+            document.getElementById('res-total').innerText = f.format(totalFinal);
 
-    document.getElementById('res-producto').innerText = f.format(precioFinalProducto);
-    document.getElementById('res-inicial').innerText = f.format(inicial);
-    document.getElementById('res-accesorios').innerText = f.format(accesorios);
-    document.getElementById('res-cuotas').innerText = textoCuotas;
+            document.getElementById('res-producto').innerText = f.format(precioFinalProducto);
+            document.getElementById('res-inicial').innerText = f.format(inicial);
+            document.getElementById('res-accesorios').innerText = f.format(accesorios);
+            document.getElementById('res-cuotas').innerText = textoCuotas;
 
-        // 🔥 INPUT OPCIONAL
-    const inputLic = document.getElementById('precioConLicencia');
-    if (inputLic) {
-        inputLic.value = precioFinalProducto.toFixed(2);
-    }
+            // 🔥 INPUT OPCIONAL
+            const inputLic = document.getElementById('precioConLicencia');
+            if (inputLic) {
+                inputLic.value = precioFinalProducto.toFixed(2);
+            }
 
-    actualizarPreviewWhatsApp();
+            actualizarPreviewWhatsApp();
 
-}
+        }
 
 
-// ===============================
-// 🔥 GENERAR TEXTO WHATSAPP
-// ===============================
-function generarTextoWhatsApp() {
+        // ===============================
+        // 🔥 GENERAR TEXTO WHATSAPP
+        // ===============================
+        function generarTextoWhatsApp() {
 
-    const f = new Intl.NumberFormat('en-US', {
-        minimumFractionDigits: 2
-    });
+            const f = new Intl.NumberFormat('en-US', {
+                minimumFractionDigits: 2
+            });
 
-    const montoBase = Number(document.getElementById('monto').value) || 0;
-    const licenciaActiva = document.getElementById('checkLicencia')?.checked;
-    const licenciaExtra = licenciaActiva ? 500 : 0;
-    const accesoriosVal = Number(document.getElementById('accesorios').value) || 0;
+            const montoBase = Number(document.getElementById('monto').value) || 0;
+            const licenciaActiva = document.getElementById('checkLicencia')?.checked;
+            const licenciaExtra = licenciaActiva ? 500 : 0;
+            const accesoriosVal = Number(document.getElementById('accesorios').value) || 0;
 
-    const precioFinalProducto = montoBase + licenciaExtra + accesoriosVal;
+            const precioFinalProducto = montoBase + licenciaExtra + accesoriosVal;
 
-    const meses = Number(document.getElementById('plazo').value) || 0;
-    const frecuenciaFactor = Number(document.getElementById('frecuencia').value);
-    const numeroCuotas = meses * frecuenciaFactor;
+            const meses = Number(document.getElementById('plazo').value) || 0;
+            const frecuenciaFactor = Number(document.getElementById('frecuencia').value);
+            const numeroCuotas = meses * frecuenciaFactor;
 
-    const frecTxt =
-        document.getElementById('frecuencia').selectedOptions[0].text;
+            const frecTxt =
+                document.getElementById('frecuencia').selectedOptions[0].text;
 
-    const precioProducto = f.format(precioFinalProducto);
-    const inicial =
-        f.format(Number(document.getElementById('inicial').value) || 0);
+            const precioProducto = f.format(precioFinalProducto);
+            const inicial =
+                f.format(Number(document.getElementById('inicial').value) || 0);
 
-    const financiado =
-        document.getElementById('res-financiar').innerText || '0.00';
+            const financiado =
+                document.getElementById('res-financiar').innerText || '0.00';
 
-    const accesorios =
-        f.format(Number(document.getElementById('accesorios').value) || 0);
+            const accesorios =
+                f.format(Number(document.getElementById('accesorios').value) || 0);
 
-    const cuota =
-        document.getElementById('res-cuota').innerText || '0.00';
+            const cuota =
+                document.getElementById('res-cuota').innerText || '0.00';
 
-    const total =
-        document.getElementById('res-total').innerText || '0.00';
+            const total =
+                document.getElementById('res-total').innerText || '0.00';
 
-    const textoCuotas =
-        `${numeroCuotas} cuota${numeroCuotas > 1 ? 's' : ''} (${frecTxt})`;
+            const textoCuotas =
+                `${numeroCuotas} cuota${numeroCuotas > 1 ? 's' : ''} (${frecTxt})`;
 
-    const nombreProducto =
-        document.getElementById('nombre_producto')?.value || 'Producto';
+            const nombreProducto =
+                document.getElementById('nombre_producto')?.value || 'Producto';
 
-    return `RESUMEN DEL FINANCIAMIENTO CREDIPAY
+            return `RESUMEN DEL FINANCIAMIENTO CREDIPAY
 -----------------------------------
 📱 *Producto:* ${nombreProducto.toUpperCase()}
 💲 *Precio del Producto:* RD$${precioProducto}
@@ -1037,124 +1133,125 @@ Complete su solicitud en el siguiente enlace:
 https://solicitud.prestamoscloud.com/solicitudes/i/credipay-
 
 Nuestros representantes le contactarán en un plazo de *24 a 72 horas*.`;
-}
+        }
 
 
-// ===============================
-// 🔥 PREVIEW DEL MENSAJE
-// ===============================
-function actualizarPreviewWhatsApp() {
+        // ===============================
+        // 🔥 PREVIEW DEL MENSAJE
+        // ===============================
+        function actualizarPreviewWhatsApp() {
 
-    const textarea = document.getElementById('preview-whatsapp');
-    if (!textarea) return;
+            const textarea = document.getElementById('preview-whatsapp');
+            if (!textarea) return;
 
-    textarea.value = generarTextoWhatsApp();
-}
+            textarea.value = generarTextoWhatsApp();
+        }
 
 
-// ===============================
-// 🔥 COPIAR TEXTO PREVIEW
-// ===============================
-document.addEventListener('DOMContentLoaded', function () {
+        // ===============================
+        // 🔥 COPIAR TEXTO PREVIEW
+        // ===============================
+        document.addEventListener('DOMContentLoaded', function () {
 
-    const btn = document.getElementById('copiar-preview');
-    const textarea = document.getElementById('preview-whatsapp');
+            const btn = document.getElementById('copiar-preview');
+            const textarea = document.getElementById('preview-whatsapp');
 
-    if (!btn || !textarea) return;
+            if (!btn || !textarea) return;
 
-    btn.addEventListener('click', async function () {
+            btn.addEventListener('click', async function () {
 
-        const texto = textarea.value || '';
-        if (!texto) return;
+                const texto = textarea.value || '';
+                if (!texto) return;
 
-        let copiado = false;
+                let copiado = false;
 
-        try {
-            if (navigator.clipboard && window.isSecureContext) {
-                await navigator.clipboard.writeText(texto);
-                copiado = true;
+                try {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        await navigator.clipboard.writeText(texto);
+                        copiado = true;
+                    }
+                } catch (e) { }
+
+                if (!copiado) {
+                    textarea.removeAttribute('readonly');
+                    textarea.focus();
+                    textarea.select();
+                    textarea.setSelectionRange(0, 999999);
+
+                    try {
+                        copiado = document.execCommand('copy');
+                    } catch (e) { }
+
+                    textarea.setAttribute('readonly', true);
+                }
+
+                if (copiado) {
+                    const originalText = btn.innerText;
+                    const originalClasses = btn.className; // Guarda el diseño original
+
+                    btn.innerText = 'Copiado';
+
+                    // Esto elimina el azul y pone verde (usando !important con Tailwind si fuera necesario)
+                    btn.style.backgroundColor = '#22c55e'; // Color verde (green-500)
+                    btn.style.borderColor = '#16a34a';     // Borde verde (green-600)
+
+                    setTimeout(() => {
+                        btn.innerText = originalText;
+                        // Limpia los estilos manuales para que vuelva a su CSS original
+                        btn.style.backgroundColor = '';
+                        btn.style.borderColor = '';
+                    }, 1200);
+                }
+            });
+        });
+
+        // ===============================
+        // 🔥 WHATSAPP
+        // ===============================
+        function copiarWhatsApp() {
+
+            const inputTelef = document.getElementById('telefono_cliente');
+            let numero = (inputTelef.value || '').replace(/\D/g, '');
+
+            if (numero.length === 10) {
+                numero = '1' + numero;
             }
-        } catch (e) {}
 
-        if (!copiado) {
-            textarea.removeAttribute('readonly');
-            textarea.focus();
-            textarea.select();
-            textarea.setSelectionRange(0, 999999);
+            const texto = generarTextoWhatsApp();
+            const mensaje = encodeURIComponent(texto);
 
-            try {
-                copiado = document.execCommand('copy');
-            } catch (e) {}
+            const esMovil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-            textarea.setAttribute('readonly', true);
+            if (esMovil) {
+
+                const urlApp = `whatsapp://send?phone=${numero}&text=${mensaje}`;
+                const urlWeb = `https://wa.me/${numero}?text=${mensaje}`;
+
+                window.location.href = urlApp;
+
+                setTimeout(() => {
+                    window.location.href = urlWeb;
+                }, 1200);
+
+            } else {
+
+                const urlPC =
+                    `https://web.whatsapp.com/send?phone=${numero}&text=${mensaje}`;
+
+                window.open(urlPC, 'WhatsAppWindow');
+            }
         }
 
-           if (copiado) {
-            const originalText = btn.innerText;
-            const originalClasses = btn.className; // Guarda el diseño original
 
-            btn.innerText = 'Copiado';
-            
-            // Esto elimina el azul y pone verde (usando !important con Tailwind si fuera necesario)
-            btn.style.backgroundColor = '#22c55e'; // Color verde (green-500)
-            btn.style.borderColor = '#16a34a';     // Borde verde (green-600)
+        window.onload = function () {
+            calcular();
+            actualizarPreviewWhatsApp();
+        };
 
-            setTimeout(() => {
-                btn.innerText = originalText;
-                // Limpia los estilos manuales para que vuelva a su CSS original
-                btn.style.backgroundColor = '';
-                btn.style.borderColor = '';
-            }, 1200);
-        }
-    });
-});
-
-// ===============================
-// 🔥 WHATSAPP
-// ===============================
-function copiarWhatsApp() {
-
-    const inputTelef = document.getElementById('telefono_cliente');
-    let numero = (inputTelef.value || '').replace(/\D/g, '');
-
-    if (numero.length === 10) {
-        numero = '1' + numero;
-    }
-
-    const texto = generarTextoWhatsApp();
-    const mensaje = encodeURIComponent(texto);
-
-    const esMovil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-    if (esMovil) {
-
-        const urlApp = `whatsapp://send?phone=${numero}&text=${mensaje}`;
-        const urlWeb = `https://wa.me/${numero}?text=${mensaje}`;
-
-        window.location.href = urlApp;
-
-        setTimeout(() => {
-            window.location.href = urlWeb;
-        }, 1200);
-
-    } else {
-
-        const urlPC =
-            `https://web.whatsapp.com/send?phone=${numero}&text=${mensaje}`;
-
-        window.open(urlPC, 'WhatsAppWindow');
-    }
-}
-
-
-window.onload = function () {
-    calcular();
-    actualizarPreviewWhatsApp();
-};
-        
     </script>
 
 
 
 </body>
+
 </html>
