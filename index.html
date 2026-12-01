@@ -710,7 +710,12 @@
                 filtradosActuales = productos.filter(p => {
                     const nombre = p.nombre.toLowerCase();
 
-                    return palabras.every(palabra => nombre.includes(palabra));
+                    return palabras.every(palabra => {
+                        if (/^\d+$/.test(palabra)) {
+                            return new RegExp('(?:^|\\D)' + palabra + '(?!\\d)').test(nombre);
+                        }
+                        return nombre.includes(palabra);
+                    });
                 });
 
                 filtradosActuales.forEach((p, index) => {
