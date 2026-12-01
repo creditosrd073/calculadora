@@ -24,6 +24,18 @@
             box-shadow: 0 10px 25px -5px rgba(255, 255, 255, 0.1);
         }
 
+        /* Ocultar flechas de aumentar/disminuir en campos numéricos, excepto en Plazo */
+        input[type="number"]:not(#plazo)::-webkit-outer-spin-button,
+        input[type="number"]:not(#plazo)::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type="number"]:not(#plazo) {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+
 
 
         @media print {
@@ -620,6 +632,25 @@
 
                     calcular();
                 });
+            });
+
+            // Evitar que las flechas del teclado o la rueda del mouse cambien la cantidad (solo permitir en plazo)
+            const camposSinIncremento = ['monto', 'inicial', 'tasa', 'accesorios'];
+            camposSinIncremento.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+
+                el.addEventListener('keydown', function (e) {
+                    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+                        e.preventDefault();
+                    }
+                });
+
+                el.addEventListener('wheel', function (e) {
+                    if (document.activeElement === el) {
+                        e.preventDefault();
+                    }
+                }, { passive: false });
             });
 
             const check = document.getElementById('checkLicencia');
