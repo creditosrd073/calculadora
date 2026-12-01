@@ -200,7 +200,7 @@
                             </div>
 
                             <div class="flex items-center justify-center gap-2 mt-2">
-                                <input type="checkbox" id="checkLicencia" class="w-4 h-4">
+                                <input type="checkbox" id="checkLicencia" class="w-4 h-4" checked>
                                 <label for="checkLicencia" class="text-sm text-gray-600 cursor-pointer">
                                     Agregar Licencia (RD$500.00)
                                 </label>
@@ -626,6 +626,10 @@
             const contenedor = document.getElementById('contenedorLicencia');
 
             if (check) {
+                if (contenedor) {
+                    contenedor.classList.toggle('hidden', !check.checked);
+                }
+
                 check.addEventListener('change', function () {
 
                     if (contenedor) {
